@@ -99,7 +99,7 @@ export default function App() {
    }
    if(currentWords.length)groups.push({text:currentWords.map(w=>w.word).join(' '),start:currentWords[0].start,end:currentWords[currentWords.length-1].end});
    if(!groups.length)throw new Error('No usable lyric lines were recognised.');
-   setLyricsText(groups.map(g=>g.text).join('\\n'));
+   setLyricsText(groups.map(g=>g.text).join('\n'));
    setLines(groups.map((g,i)=>({id:i+1,text:g.text,start:Number(g.start.toFixed(2)),end:Number(Math.max(g.end,g.start+0.25).toFixed(2))})));
    setSelected(0);
    alert('Auto recognition complete. Review the lyrics and timings before exporting.');
