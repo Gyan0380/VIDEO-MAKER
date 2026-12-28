@@ -34,7 +34,7 @@ const groups = ['All','Cinematic','Romantic','Sad','Minimal','Modern','Nature','
 const initialLyrics = 'Paste your song lyrics here...\nOne line per lyric phrase.\nYour words will appear in sync with the music.';
 const STUDIO_DB='gyanx-studio-db';
 const openStudioDB=()=>new Promise<IDBDatabase>((resolve,reject)=>{const request=indexedDB.open(STUDIO_DB,1);request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains('projects'))db.createObjectStore('projects',{keyPath:'id'});if(!db.objectStoreNames.contains('media'))db.createObjectStore('media')};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});
-const idbPut=async(store:string,key:string,value:unknown)=>{const db=await openStudioDB();await new Promise<void>((resolve,reject)=>{const tx=db.transaction(store,'readwrite');tx.objectStore(store).put(value,key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)});db.close()};
+const idbPut=async(store:string,key:string,value:unknown)=>{const db=await openStudioDB();await new Promise<void>((resolve,reject)=>{const tx=db.transaction(store,'readwrite');if(store==='projects')tx.objectStore(store).put(value);else tx.objectStore(store).put(value,key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)});db.close()};
 const idbGet=async<T>(store:string,key:string)=>{const db=await openStudioDB();const value=await new Promise<T|undefined>((resolve,reject)=>{const tx=db.transaction(store,'readonly');const req=tx.objectStore(store).get(key);req.onsuccess=()=>resolve(req.result as T|undefined);req.onerror=()=>reject(req.error)});db.close();return value};
 const fmt = (n:number) => { const m=Math.floor(n/60); return m+':'+String(Math.floor(n%60)).padStart(2,'0'); };
 
