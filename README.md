@@ -41,4 +41,9 @@ The Lyrics tab includes **Auto recognise (Gemini)**. Upload an audio file in the
 
 Keep the key only in Vercel Environment Variables. Do not add it to frontend code, GitHub files, or a public `.env` file. No login or signup is required.
 
-For this initial serverless endpoint, uploaded audio must be smaller than 2.7 MB because of the request-size limit. The audio is sent to the server endpoint and then to Gemini for transcription; the API key is never sent to the browser.
+The current direct serverless upload accepts audio up to 3 MB. Vercel Functions have a hard request-body ceiling, so this is not a good path for large songs. To support larger uploads (for example 20–100 MB), add a private temporary object-storage upload flow and configure its server-side token. The Gemini key stays server-side. The audio is sent to the server endpoint and then to Gemini for transcription; the API key is never sent to the browser.
+
+
+### Languages
+
+Automatic language detection is selected by default. You can also choose a language hint from the selector, including Malayalam (`ml-IN`). Gemini Transcribe 1 lists 85+ languages. Some, including Malayalam, are marked experimental by Google, so accuracy may vary. Language selection is a hint, not a guarantee; review the transcript before exporting.
