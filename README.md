@@ -47,3 +47,13 @@ The current direct serverless upload accepts audio up to 3 MB. Vercel Functions 
 ### Languages
 
 Automatic language detection is selected by default. You can also choose a language hint from the selector, including Malayalam (`ml-IN`). Gemini Transcribe 1 lists 85+ languages. Some, including Malayalam, are marked experimental by Google, so accuracy may vary. Language selection is a hint, not a guarantee; review the transcript before exporting.
+
+
+## Local browser storage (IndexedDB)
+
+The studio stores the selected audio file in the browser's IndexedDB database and saves project settings, lyrics, and line timestamps there when **Save project** is used. On reopening the app in the same browser profile, the saved project and audio are restored automatically. Uploading a new audio file also updates the locally stored audio copy.
+
+- No database account, payment details, or extra cloud service is required.
+- Audio and project data stay on the current device/browser profile; they do not sync across devices.
+- Browser storage is subject to device space and browser quota. Users can clear it by clearing site data, so export a project JSON and keep a copy of the original audio as a backup.
+- Gemini transcription still sends audio to the app's server endpoint; IndexedDB does not increase the server request-size limit.
